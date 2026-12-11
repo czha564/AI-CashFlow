@@ -1,0 +1,40 @@
+{
+  "customer_name": "Mock Customer Ltd.",
+  "organization_name": "Mock Organization",
+  "project_name": "Mock Project Alpha",
+  "payment_policy": {
+    "policy_name": "NET 30",
+    "policy_type": "NET_DAYS",
+    "days_value": 30,
+    "description": "after 30 days,NET_DAYS,30"
+  },
+  "contract": {
+    "contract_number": "CNT-2024-001",
+    "title": "Mock Contract Title",
+    "direction": "recept",
+    "cashflow_type": "fixed_price",
+    "total_amount": 90000,
+    "signed_date": "2025-01-10"
+  },
+  "payment_terms": [
+    {
+      "stage_name": "1st payment (30%)",
+      "amount": 27000,
+      "due_date": null,
+      "days_after_invoice": 7
+    },
+    {
+      "stage_name": "2nd payment (30%)",
+      "amount": 27000,
+      "due_date": null,
+      "days_after_invoice": 10
+    },
+    {
+      "stage_name": "3rd payment (40%)",
+      "amount": 36000,
+      "due_date": null,
+      "days_after_invoice": 30
+    }
+  ],
+  "description": "The payment rules of this contract are based on the invoice date: the first installment shall be paid 7 days after the invoice, the second installment 10 days after the invoice, and the third installment 30 days after the invoice."
+}

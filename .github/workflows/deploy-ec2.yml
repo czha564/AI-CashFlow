@@ -1,0 +1,30 @@
+name: Deploy to EC2 (Self-hosted)
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ec2
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Deploy on EC2 (local)
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_DIR="/home/ubuntu/AICashFlow"
+
+          git config --global --add safe.directory "$APP_DIR" || true
+          cd "$APP_DIR"
+
+          git fetch --all --prune
+          git checkout main
+          git pull --ff-only
+
+          sudo docker compose up -d --build
+          sudo docker image prune -f

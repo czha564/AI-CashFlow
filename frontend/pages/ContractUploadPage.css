@@ -1,0 +1,1312 @@
+/* ContractUploadPage.css */
+
+/* ---------- Theme Tokens ---------- */
+.cup {
+  --bg-main: #f0f0f0;
+  --bg-panel: #ffffff;
+  --bg-soft: #f8fafc;
+  --text-primary: #000000;
+  --text-secondary: #475569;
+  --border: #000000;
+  --shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+
+  --accent: #ccff00;
+  --danger: #ff3366;
+
+  --preview-bg: #333333;
+  --preview-inner: #222222;
+  --preview-bar: #000000;
+  --preview-border: rgba(255, 255, 255, 0.1);
+}
+
+.cup[data-theme="dark"] {
+  --bg-main: #0a0a0a;
+  --bg-panel: #111111;
+  --bg-soft: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --border: #333333;
+  --shadow: none;
+
+  --preview-bg: #111111;
+  --preview-inner: #0f0f0f;
+  --preview-bar: #000000;
+  --preview-border: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Page Shell ---------- */
+.cup {
+  height: 100%;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 24px;
+}
+
+.cupHeader {
+  border-bottom: 4px solid var(--border);
+  padding-bottom: 24px;
+}
+
+.cupTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.cupTitleRow h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 48px);
+}
+
+.cupSubTitle {
+  margin-top: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ---------- Main Grid ---------- */
+.cupMainGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .cupMainGrid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.cupPanel {
+  background: var(--bg-panel);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.cupPanelNoShadow {
+  background: var(--bg-panel);
+  border: 2px solid var(--border);
+}
+
+/* ---------- Processing Panel ---------- */
+.cupProcessing {
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cupSpinnerWrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+.cupSpinner {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  border: 8px solid rgba(0, 0, 0, 0.2);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
+  animation: cupSpin 0.9s linear infinite;
+}
+
+.cup[data-theme="dark"] .cupSpinner {
+  border-color: #333;
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
+}
+
+@keyframes cupSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cupSpinnerIcon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.cupProcessingTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.cupProcessingHint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.cupPulseDot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  animation: cupPulse 1s ease-in-out infinite;
+}
+
+@keyframes cupPulse {
+  50% {
+    transform: scale(1.2);
+    opacity: 0.6;
+  }
+}
+
+/* ---------- Upload Split Panel ---------- */
+.cupUploadSplit {
+  height: 500px;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .cupUploadSplit {
+    grid-template-columns: 1fr 320px;
+  }
+}
+
+.cupUploadDrop {
+  padding: 32px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid var(--border);
+  position: relative;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .cupUploadDrop {
+    border-bottom: none;
+    border-right: 2px solid var(--border);
+  }
+}
+
+.cupUploadDrop:hover {
+  background: var(--bg-soft);
+}
+
+.cupUploadIconCircle {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  border: 4px solid var(--border);
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  transition: transform 0.2s ease;
+  background: var(--accent);
+  color: #000;
+}
+
+.cup[data-theme="dark"] .cupUploadIconCircle {
+  background: #222;
+  color: var(--accent);
+}
+
+.cupUploadDrop:hover .cupUploadIconCircle {
+  transform: scale(1.08);
+}
+
+.cupUploadTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.cupUploadDesc {
+  margin-top: 6px;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ---------- QR Panel ---------- */
+.cupQrSide {
+  background: var(--bg-soft);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cup[data-theme="dark"] .cupQrSide {
+  background: #0a0a0a;
+}
+
+.cupQrBox {
+  background: #fff;
+  padding: 16px;
+  border: 4px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.cupQrStatus {
+  margin-top: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 800;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.cupQrTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cupQrDesc {
+  margin-top: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ---------- History Panel ---------- */
+.cupHistory {
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cupHistoryHeader {
+  padding: 16px;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cupHistoryHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+}
+
+.cupHistoryBadge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 800;
+  font-size: 10px;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.cupHistoryBody {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.cupHistoryItem {
+  padding: 16px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cupHistoryItem:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+.cupHistoryItemLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cupHistoryIconBox {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: #000;
+  color: #fff;
+}
+
+.cupHistoryItem:hover .cupHistoryIconBox {
+  background: #000;
+  color: var(--accent);
+}
+
+.cupHistoryText {
+  min-width: 0;
+}
+
+.cupHistoryFile {
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cupHistoryTime {
+  margin-top: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 800;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.cupHistoryItem:hover .cupHistoryTime {
+  color: #000;
+}
+
+/* ---------- Review Page Layout ---------- */
+.cupReviewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 4px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+.cupReviewHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cupBackBtn {
+  border: 2px solid var(--border);
+  padding: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cupBackBtn:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+.cupReviewTitle h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+
+.cupReviewTitle p {
+  margin: 4px 0 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.cupReviewActions {
+  display: flex;
+  gap: 12px;
+}
+
+.cupBtn {
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+  padding: 10px 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.cupBtn:hover {
+  transform: translateY(-1px);
+}
+
+.cupBtnDiscard:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.cupBtnPrimary {
+  background: var(--accent);
+  color: #000;
+  border-color: #000;
+  letter-spacing: 0.12em;
+}
+
+.cupBtnPrimary:hover {
+  box-shadow: none;
+}
+
+.cupBtn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Review Grid */
+.cupReviewGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .cupReviewGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Preview (left) */
+.cupPreviewCard {
+  background: var(--preview-bg);
+  border: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cupPreviewBar {
+  background: var(--preview-bar);
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.cupPreviewBadge {
+  background: var(--accent);
+  color: #000;
+  padding: 2px 8px;
+}
+
+.cupPreviewBody {
+  flex: 1;
+  min-height: 0;
+  background: var(--preview-inner);
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.cupPreviewFrame {
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--preview-border);
+}
+
+/* Right Form */
+.cupFormCard {
+  background: var(--bg-panel);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.cupFormHeader {
+  padding: 16px 24px;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+}
+
+.cupFormHeaderTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.cupConfidenceBadge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 900;
+  font-size: 10px;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  padding: 2px 8px;
+  color: #2563eb;
+}
+
+.cup[data-theme="dark"] .cupConfidenceBadge {
+  color: var(--accent);
+}
+
+/* Form Body */
+.cupFormBody {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cupLabel {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.cupLabelError {
+  color: var(--danger) !important;
+}
+
+.cupRequiredStar {
+  color: var(--danger);
+  margin-left: 2px;
+  font-size: 10px; 
+  display: inline-block;
+  line-height: 1;
+  transform: translateY(1px) scale(2);
+  transform-origin: left center;
+}
+
+.cupInput,
+.cupSelect,
+.cupTextarea,
+.cupDate {
+  width: 100%;
+  height: 44px;
+  /* 让 input/select/date 高度完全一致 */
+  background: transparent;
+  border: 2px solid var(--border);
+  padding: 10px 12px;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  outline: none;
+  transition: border 0.15s ease, background 0.15s ease;
+  color: var(--text-primary);
+}
+
+.cupInputReadOnly {
+  cursor: not-allowed;
+  opacity: 0.85;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.cup[data-theme="dark"] .cupInputReadOnly {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+
+.cupInput:focus,
+.cupSelect:focus,
+.cupTextarea:focus,
+.cupDate:focus {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cupMoneyWrap {
+  position: relative;
+}
+
+.cupMoneySymbol {
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 900;
+  color: var(--text-secondary);
+}
+
+.cupMoneyInput {
+  padding-left: 10px;
+}
+
+/* Grid rows in form */
+.cupGrid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .cupGrid2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Toggle group */
+.cupToggleWrap {
+  border: 2px solid var(--border);
+  padding: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  transition: border-color 0.2s ease;
+}
+
+.cupToggleWrapError {
+  border-color: var(--danger) !important;
+  border-width: 2px;
+  box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.9);
+}
+
+.cupInputError,
+.cupSelectError,
+.cupTextareaError,
+.cupDateError {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.9);
+}
+
+@keyframes cupRequiredFlash {
+  0% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0); }
+  35% { box-shadow: 0 0 0 4px rgba(255, 51, 102, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0); }
+}
+
+.cupFlash {
+  animation: cupRequiredFlash 1s ease-out;
+}
+
+.cupToggleBtn {
+  padding: 10px 12px;
+  font-weight: 900;
+  font-size: 12px;
+  text-transform: uppercase;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cupToggleBtn:hover {
+  color: var(--text-primary);
+}
+
+.cupToggleActiveIn {
+  background: var(--accent);
+  color: #000;
+}
+
+.cupToggleActiveOut {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Transaction Type / Category 未选时：红色字 + 红色框；选中后恢复黑色 */
+.cupTxTypeUnchosen .cupLabel,
+.cupCategoryUnchosen .cupLabel {
+  color: var(--danger) !important;
+}
+.cupTxTypeUnchosen .cupToggleWrap,
+.cupCategoryUnchosen .cupToggleWrap {
+  border-color: var(--danger) !important;
+}
+
+/* Payment Schedule block */
+.cupSectionDivider {
+  border-top: 2px dashed var(--border);
+  padding-top: 16px;
+}
+
+.cupSectionTitle {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.cupPaymentsBox {
+  border: 2px solid var(--border);
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cupPaymentsHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 10px 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.cupPaymentsGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 11fr 5fr 4fr 4fr;
+  gap: 8px;
+}
+
+.cupPaymentsHeaderCell {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color: var(--text-secondary);
+}
+
+.cupPaymentsXSpacer {
+  width: 24px;
+}
+
+.cupPaymentRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 2px solid var(--border);
+  background: var(--bg-panel);
+}
+
+/* ✅ Payment Schedule: hide number input spinners (only payments amount) */
+.cupPaymentRow .cupMoneyInput::-webkit-outer-spin-button,
+.cupPaymentRow .cupMoneyInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.cupPaymentRow .cupMoneyInput[type="number"] {
+  -moz-appearance: textfield;
+  /* Firefox */
+  appearance: textfield;
+  /* modern */
+}
+
+
+/* Payment Schedule 里的金额输入：让数字往下更居中一点 */
+.cupPaymentRow .cupMoneyInput {
+  height: 36px;
+  /* 你可以 34~40 调 */
+  line-height: 36px;
+  /* 跟 height 一样，数字会垂直居中 */
+  padding-top: 16px;
+  /* 想更往下：6->8 */
+  padding-bottom: 2px;
+  padding-left: 15px;
+}
+
+
+.cupStageTextarea {
+  width: 100%;
+  padding: 6px 8px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 900;
+  font-size: 12px;
+  outline: none;
+  resize: none;
+  min-height: 2.5rem;
+  color: var(--text-primary);
+}
+
+.cupStageTextarea:focus {
+  border-bottom-color: var(--accent);
+}
+
+.cupSmallInput {
+  width: 100%;
+  padding: 6px 8px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 900;
+  font-size: 12px;
+  outline: none;
+  color: var(--text-primary);
+}
+
+.cupSmallInput:focus {
+  border-bottom-color: var(--accent);
+}
+
+.cupSmallSelect {
+  width: 100%;
+  padding: 6px 8px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 900;
+  font-size: 11px;
+  outline: none;
+  color: var(--text-primary);
+}
+
+.cupSmallSelect:focus {
+  border-bottom-color: var(--accent);
+}
+
+.cupRemoveBtn {
+  padding: 4px;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background 0.12s ease, color 0.12s ease, border 0.12s ease;
+}
+
+.cupRemoveBtn:hover {
+  background: #ef4444;
+  color: #fff;
+  border-color: #000;
+}
+
+.cupAddPaymentBtn {
+  margin-top: 8px;
+  padding-left: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.cupAddPaymentBtn:hover {
+  color: var(--accent);
+}
+
+/* Payment Terms Summary */
+.cupSummaryLabel {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #6b7280;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.cupSummaryBox {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 16px;
+  background: #f9fafb;
+}
+
+.cup[data-theme="dark"] .cupSummaryBox {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.cupSummaryRow {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.cupGreenDot {
+  width: 8px;
+  height: 8px;
+  background: #a3e635;
+  margin-top: 8px;
+  flex: 0 0 auto;
+}
+
+.cupSummaryTextarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.cupSummaryText {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--text-primary);
+}
+
+
+.cupModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.cupModal {
+  width: min(520px, 92vw);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  background: rgba(18, 18, 18, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  text-align: center;
+}
+
+.cupModalMessage {
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 22px;
+  font-weight: 500;
+}
+
+
+.cupModalBtn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+}
+
+/* ---------- Review Grid with Customer Panel ---------- */
+.cupReviewGridWithPanel {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .cupReviewGridWithPanel {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* Adjust preview and form when panel is open */
+.cupReviewGridWithPanel .cupPreviewCard {
+  max-height: 100%;
+}
+
+.cupReviewGridWithPanel .cupFormCard {
+  max-height: 100%;
+}
+
+/* ---------- Customer Panel (Right Side) ---------- */
+.cupCustomerPanel {
+  background: var(--bg-panel);
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  animation: cupSlideIn 0.25s ease-out;
+}
+
+@keyframes cupSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cupCustomerPanelHeader {
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+}
+
+.cupCustomerPanelTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+}
+
+.cupCustomerPanelClose {
+  padding: 6px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cupCustomerPanelClose:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.cupCustomerPanelBody {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cupCustomerPanelSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cupCustomerPanelSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 8px;
+}
+
+.cupCustomerPanelSectionIcon {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #000;
+}
+
+.cup[data-theme="dark"] .cupCustomerPanelSectionIcon {
+  background: #222;
+  color: var(--accent);
+}
+
+.cupCustomerPanelField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cupCustomerPanelLabel {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.cupCustomerPanelRequired {
+  color: var(--danger);
+  margin-left: 2px;
+}
+
+.cupCustomerPanelInput {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 2px solid var(--border);
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  outline: none;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  transition: border 0.15s ease, background 0.15s ease;
+}
+
+.cupCustomerPanelInput:focus {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cupCustomerPanelInput::placeholder {
+  opacity: 0.4;
+}
+
+.cupCustomerPanelInputWithIcon {
+  position: relative;
+}
+
+.cupCustomerPanelInputIcon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.cupCustomerPanelInputWithIcon .cupCustomerPanelInput {
+  padding-left: 44px;
+}
+
+.cupCustomerPanelFooter {
+  padding: 16px 20px;
+  border-top: 2px solid var(--border);
+  background: var(--bg-soft);
+  display: flex;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+/* Action buttons inside the form (below Contact Email) */
+.cupCustomerPanelActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--border);
+}
+
+.cupCustomerPanelCancelBtn {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cupCustomerPanelCancelBtn:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.cupCustomerPanelSubmitBtn {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px solid #000;
+  background: var(--accent);
+  color: #000;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.cupCustomerPanelSubmitBtn:hover {
+  transform: translateY(-1px);
+}
+
+.cupCustomerPanelSubmitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Auto-filled highlight */
+.cupCustomerPanelInputHighlight {
+  background: rgba(204, 255, 0, 0.15);
+  border-color: var(--accent);
+}
+
+.cup[data-theme="dark"] .cupCustomerPanelInputHighlight {
+  background: rgba(204, 255, 0, 0.1);
+}

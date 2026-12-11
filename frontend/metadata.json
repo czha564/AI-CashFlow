@@ -1,0 +1,5 @@
+{
+  "name": "CashFlowAI",
+  "description": "AI-Powered Cash Flow Management for SMEs. Auto-extract contracts, predict cash flow, and identify risky customers.",
+  "requestFramePermissions": []
+}

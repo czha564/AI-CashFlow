@@ -1,0 +1,41 @@
+For development with hot-reload:
+  version: '3.8'
+
+  services:
+    backend:
+      build:
+        context: ./backend
+        dockerfile: Dockerfile.dev
+      container_name: cashflowai-backend-dev
+      ports:
+        - "3001:3001"
+      environment:
+        - NODE_ENV=development
+      env_file:
+        - ./backend/.env
+      volumes:
+        - ./backend:/app
+        - /app/node_modules
+      command: npm run dev
+      networks:
+        - cashflowai-network
+
+    frontend:
+      build:
+        context: ./frontend
+        dockerfile: Dockerfile.dev
+      container_name: cashflowai-frontend-dev
+      ports:
+        - "5173:5173"
+      volumes:
+        - ./frontend:/app
+        - /app/node_modules
+      command: npm run dev
+      depends_on:
+        - backend
+      networks:
+        - cashflowai-network
+
+  networks:
+    cashflowai-network:
+      driver: bridge
